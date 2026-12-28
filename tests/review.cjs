@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const {date,extract,compare}=require('../frontend/review/rules.js');
+assert.equal(date('२९/०२/२०२४'),'2024-02-29');
+assert.equal(date('29/02/2023'),'');
+assert.equal(date('2024-13-01'),'');
+const a=extract("Class 10 Certificate\nFather's Name: Other\nName: Tara Demo\nDOB: 12/06/2001");
+const b=extract("निवास प्रमाण पत्र\nपिता का नाम : अन्य\nनाम : तारा कुमार\nजन्म तिथि : १२/०६/२००१");
+assert.equal(a.type,'school');
+assert.equal(a.name,'Tara Demo');
+assert.equal(b.type,'address');
+assert.equal(b.name,'तारा कुमार');
+assert.equal(compare([a,b],'name')[0],'warn');
+assert.equal(compare([a,b],'dob')[0],'good');
+assert.equal(compare([a,{...b,dob:'21/06/2001'}],'dob')[0],'bad');
+assert.equal(compare([a,extract('')],'dob')[0],'warn');
+assert.equal(compare([a,{name:'Another Person'}],'name')[0],'bad');
+assert.equal(compare([a],'name')[0],'warn');
+console.log('13 checks passed');

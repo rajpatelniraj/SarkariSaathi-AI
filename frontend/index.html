@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>सरकारी साथी | बिहार</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{background:#f5f4ed;color:#153934;margin:0;font:16px/1.6 "Noto Sans Devanagari","Nirmala UI",sans-serif}
+main,nav{width:min(1030px,94%);margin:auto}header{background:#103d36;color:white}nav,.row{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+nav{padding:19px 0}nav b{font-size:22px}nav span{font-size:14px;color:#f2dfad}h1{font-size:clamp(26px,4vw,40px);margin:0;line-height:1.4}h2{margin:0;font-size:21px}
+p{margin:6px 0 14px;color:#4d635c}section,article{background:white;border:1px solid #dce2d8;border-radius:18px;padding:22px;margin-bottom:15px}
+#intro{background:#dcedde;margin-top:22px;padding:28px}input,select,button{font:inherit;padding:10px;border:1px solid #bacdc1;border-radius:9px;max-width:100%;color:inherit;background:white}
+button{cursor:pointer;font-weight:700}button:hover{border-color:#b98015}.primary{background:#116451;color:white;border-color:transparent;padding:10px 20px}
+#q{flex:1;min-width:150px}#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#chips button{font-size:14px;border-radius:25px;padding:5px 11px}
+#layout{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+#profile label{display:block;margin:13px 0}#profile input,#profile select{display:block;width:100%;margin-top:4px}
+small,footer{color:#586e66;font-size:14px}footer{padding:10px 0 32px}#results{margin-top:10px}
+.pill{border-radius:8px;background:#fff1ce;color:#714a0d;font-size:14px;padding:5px 10px;font-weight:bold}.match{background:#d8f0de;color:#0e5838}.miss{background:#f5e5dd;color:#853c22}
+article{border-left:4px solid #237c65}article h2{margin-top:10px}summary{cursor:pointer;font-weight:700;padding:6px 0}details{border-top:1px solid #e1e6dd;margin-top:10px;padding:8px 0}
+a{color:#066551;text-underline-offset:4px;margin:5px 15px 4px 0;display:inline-block}input[type=checkbox]{accent-color:#116451;width:18px;height:18px;vertical-align:middle;margin-right:8px}
+.doc{display:block;padding:5px 0}.doc:has(:checked){color:#477569;text-decoration:line-through}.note{background:#f7f4e7;padding:10px 14px;border-radius:10px;font-size:14px}
+ul{padding-left:22px;margin:7px 0}#answer{margin-top:12px;font-weight:600}#answer:empty{display:none}
+@media(max-width:780px){#layout{grid-template-columns:1fr;gap:0}article,section,#intro{padding:17px}nav{gap:2px}#profile label{font-size:15px}#q{width:100%;flex-basis:100%}}
+@media print{#intro,#profile,button,nav span{display:none}#layout{display:block}article{break-inside:avoid}nav b{color:#153934}}
+#history .row{padding:10px 0;border-top:1px solid #ddd}.saveLine{margin-top:12px}.saveLine small{flex:1}#connection{font-weight:bold}button[aria-pressed=true]{background:#124f43;color:white}#age:invalid{border-color:#993b14}@media print{#saved,.saveLine{display:none}} 
+#trace{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0}
+#trace div{background:#edf5ef;border-radius:12px;padding:13px}
+#trace p{margin:6px 0 0;font-size:14px}
+#trace div:last-child,.plan{background:#133f37;color:white}
+#trace div:last-child p,.plan small{color:#e2f2e8}
+.plan{border-radius:12px;margin-top:12px;padding:16px}
+.plan ol{padding-left:21px;margin:7px 0}.plan li{margin-bottom:5px}
+.plan a{color:#ffe6a6;font-weight:700}.plan ul{font-size:14px}
+.plan [data-part]{margin-top:6px}
+@media(max-width:820px){#trace{grid-template-columns:repeat(2,minmax(0,1fr))}#trace div:last-child{grid-column:1/-1}}
+@media print{#trace div,.plan,#trace div:last-child,.plan a,.plan small,#trace div:last-child p{color:#143e31;background:white}article{break-inside:auto}.plan,#guide{break-inside:avoid}}
+
+#knowledge{border-top:4px solid #13785f;overflow-wrap:anywhere}#knowledge .row{margin-bottom:10px}
+#knowledge small,#docStatus{display:block;margin-top:8px}#library{margin-top:18px}
+#doc,#question{flex:1;min-width:140px}#ideas{background:#f9f3de;border-radius:10px;padding:14px;margin-bottom:16px}
+#ideas .row{margin:8px 0 0;justify-content:flex-start}#ideas button{font-size:14px}
+#chat article{background:#f0f7f1;margin-top:16px}#chat blockquote{background:white;margin:8px 0;padding:14px;border-radius:8px}
+#chat p{margin:6px 0}#chat a{font-weight:700}#docStatus{color:#195e4e}#remove{color:#8a3520}
+button:disabled{opacity:.55}#pdfOnly{font-weight:700}
+@media(max-width:620px){#question,#doc{flex-basis:100%}#knowledge .row{gap:7px}#ideas button{padding:7px}}
+@media print{#knowledge{display:none}}
+#voice{border-top:4px solid #17745d}#heard{flex:1;min-width:165px}#samples button{font-size:14px;padding:6px 11px;border-radius:25px;margin:6px 6px 0 0}#response{background:#eef6ef;padding:16px;margin-top:15px;border-radius:12px}#voice small{display:block;margin:8px 0}#mic[aria-pressed=true]{background:#9c3622}#voice button:disabled{opacity:.6}@media(max-width:590px){#heard,#mic,#runVoice{flex-basis:100%}#response button{margin-bottom:5px}}@media print{#voice{display:none}}
+</style>
+<header><nav><b>सरकारी साथी &nbsp;·&nbsp; बिहार</b><span>स्वतंत्र सहायता टूल &nbsp; / &nbsp; संस्करण 7.0</span><a style="color:white" href="/account/">मेरा खाता और रिमाइंडर →</a></nav></header>
+<main>
+<section id="intro">
+<h1>आपके लिए कौन सी योजना है?</h1>
+<p>हिंदी, English या Hinglish में खोजें। फिर अपनी जानकारी से शुरुआती शर्तें मिलाएँ।</p>
+<form class="row" id="search"><input id="q" aria-label="योजना या सवाल" maxlength="180" placeholder="जैसे, मजदूर कार्ड के लिए क्या चाहिए?"><button class="primary">खोजें</button></form>
+<div id="chips"><button data-key="k">युवा प्रशिक्षण</button><button data-key="e">मजदूर पंजीकरण</button><button data-key="p">वृद्धजन पेंशन</button><button data-key="">सभी देखें</button></div>
+<div id="answer" role="status"></div>
+</section>
+<section id="voice">
+<div class="row"><h2>आवाज़ से पूछें</h2><select id="dialect" aria-label="जवाब की भाषा"><option value="hi">हिंदी</option><option value="bho">भोजपुरी</option></select></div>
+<p id="privacy">माइक इस्तेमाल करने पर ब्राउज़र आपकी आवाज़ अपनी सेवा को भेज सकता है। आधार नंबर, OTP या बैंक की जानकारी न बोलें।</p>
+<div class="row"><button class="primary" id="mic" disabled>माइक शुरू करें</button><input id="heard" maxlength="180" autocomplete="off" spellcheck="false" aria-label="सुना हुआ सवाल" placeholder="बोलें या यहाँ लिखें"><button id="runVoice" disabled>जवाब दिखाएँ</button></div>
+<small id="micState" role="status"></small>
+<div id="samples"></div>
+<div id="response" hidden><b id="vTitle"></b><p id="vBody"></p>
+<button id="speak">जवाब सुनें</button> <button id="silence" hidden>आवाज़ रोकें</button> <button id="jump" hidden>खोलें ↓</button>
+<small id="soundState" role="status"></small></div>
+</section>
+<section style="border-left:5px solid #11735c"><span class="pill">नया • निजी जाँच</span><h2>कागज़ों पर नाम और जन्मतिथि मिलाएँ</h2><p>फोटो या स्कैन की जाँच इसी ब्राउज़र में करें। निजी कागज़ नीचे की PDF लाइब्रेरी में न डालें।</p><a href="/review/" style="color:#075847"><b>दस्तावेज़ जाँच खोलें →</b></a></section>
+<section id="knowledge">
+<div class="row"><h2>योजना की PDF से पूछें</h2><span class="pill">स्थानीय खोज</span></div>
+<p>केवल सार्वजनिक योजना निर्देश अपलोड करें। आधार, बैंक पासबुक या भरे हुए फ़ॉर्म अपलोड न करें।</p>
+<div class="row"><input type="file" id="upload" accept=".pdf,application/pdf" hidden><button class="primary" id="pick">+ PDF जोड़ें</button><button id="demoPdf">उदाहरण आज़माएँ</button><small>अधिकतम 12 MiB · 300 पेज</small></div>
+<small>PDF इसी कंप्यूटर पर सेव होती है। यहाँ पूछे गए सवाल पात्रता के नियम नहीं बदलते।</small>
+<div id="library" hidden>
+<div class="row"><select id="doc" aria-label="चुनी गई PDF"></select><a target="_blank" rel="noopener" id="openPdf">PDF खोलें ↗</a><button id="remove">हटाएँ</button></div>
+<p id="info"></p>
+<div id="ideas" hidden><b>काल्पनिक उदाहरण · सरकारी सूचना नहीं</b>
+<div class="row"><button>आयु सीमा क्या है?</button><button>कौन से दस्तावेज़ चाहिए?</button><button>अंतिम तिथि कब है?</button></div></div>
+<form class="row" id="ask"><input id="question" maxlength="500" aria-label="PDF से सवाल" placeholder="अपना पूरा सवाल लिखें…" required><button class="primary">पूछें</button></form>
+</div>
+<div id="docStatus" role="status"></div>
+<div id="chat" aria-live="polite"></div>
+<button id="clearChat" hidden>बातचीत साफ़ करें</button>
+</section>
+<section id="guide">
+<div class="row"><h2>आपकी योजना जाँच</h2><small id="flowState" role="status">जाँच जारी है…</small></div>
+<div id="trace"></div>
+<small>यह नियमों पर आधारित शुरुआती जाँच है। कोई आवेदन जमा नहीं हुआ है।</small>
+</section>
+<section id="saved"><div class="row"><h2>इस कंप्यूटर की साझा सूचियाँ</h2><small id="connection" role="status">कनेक्ट हो रहा है…</small></div><p>हर योजना की एक सूची इस कंप्यूटर पर रख सकते हैं। सिर्फ़ आपके चुने हुए टिक सेव होंगे। साझा कंप्यूटर पर दूसरे लोग भी सूचियाँ देख सकते हैं।</p><div id="history"></div></section><div id="layout">
+<section id="profile"><div class="row"><h2>अपनी जानकारी</h2><button id="reset">साफ़ करें</button></div>
+<p>सवाल छोड़ सकते हैं। जवाब बदलते ही नतीजे बदलेंगे।</p>
+<label>पूरी उम्र (वर्ष)<input id="age" type="number" min="0" max="120" step="1" inputmode="numeric" placeholder="जैसे 26"></label>
+<div id="questions"></div>
+<small>नाम, आधार नंबर, बैंक विवरण या OTP यहाँ न लिखें। उम्र और जवाब आपके कंप्यूटर पर जाँचे जाते हैं और डेटाबेस में नहीं रखे जाते।</small></section>
+<div><div class="row"><h2 id="count">योजनाएँ</h2><button id="print">प्रिंट / PDF</button></div>
+<div id="results"></div>
+</div></div>
+<footer>खोज शब्दों और तय नियमों पर आधारित है। स्रोतों की जाँच 28 दिसंबर 2026 को की गई। इस ऐप में नियम अपने आप अपडेट नहीं होते। आवेदन और अंतिम पात्रता की पुष्टि संबंधित विभाग से करें। सरकारी लिंक खोलने के लिए इंटरनेट चाहिए।</footer>
+</main>
+<script src="voice.js"></script><script src="app.js"></script><script src="documents.js"></script></html>

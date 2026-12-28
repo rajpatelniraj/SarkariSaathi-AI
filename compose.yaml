@@ -1,0 +1,10 @@
+services:
+  saathi:
+    build: .
+    ports:
+      - "127.0.0.1:8786:8786"
+    volumes:
+      - saathi_data:/app/data
+    restart: unless-stopped
+volumes:
+  saathi_data:

@@ -1,0 +1,31 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'self'">
+<title>मेरा खाता | सरकारी साथी</title><link rel="stylesheet" href="account.css">
+<header><nav><a href="/">← सरकारी साथी &nbsp; / &nbsp; बिहार</a><button id="logout" hidden>लॉग आउट</button></nav></header>
+<main>
+<div id="auth" hidden>
+<div><small>मेरा खाता &nbsp; / &nbsp; 7.0</small><h1>आवेदन और ज़रूरी तारीखें<br>एक जगह देखें।</h1>
+<p>अपनी योजनाओं की स्थिति लिखें और अगले 30 दिनों में खत्म होने वाले दस्तावेज़ देखें।</p><p>यह खाता इसी कंप्यूटर के सर्वर पर बनता है। होम पेज की PDF और चेकलिस्ट सभी के लिए साझा हैं।</p></div>
+<section><h2 id="formTitle">लॉग इन करें</h2>
+<form id="credentials" method="post">
+<label>यूज़रनेम<input id="username" required autocomplete="username" pattern="[a-zA-Z][a-zA-Z0-9_]{2,31}" minlength="3" maxlength="32" placeholder="जैसे saathi_01"></label>
+<label>पासवर्ड<input id="password" required type="password" autocomplete="current-password" minlength="12" maxlength="128"></label>
+<p>यूज़रनेम अंग्रेज़ी अक्षर से शुरू करें। 3 से 32 अक्षर, अंक या _ रखें। पासवर्ड 12 से 128 अक्षर का रखें।</p>
+<button class="primary" id="submit">लॉग इन करें</button></form>
+<button id="mode">नया खाता बनाएँ</button></section></div>
+<div id="notice" role="status"></div>
+<div id="home" hidden>
+<div class="row"><div><small id="who"></small><h1>मेरा डैशबोर्ड</h1></div><button id="refresh">फिर से देखें</button></div>
+<div class="metrics"><div>मेरे आवेदन<b id="total"></b></div><div>आज से 30 दिन तक<b id="soon"></b></div><div>तारीख बीती<b id="past"></b></div></div>
+<div class="grid">
+<section><h2>आवेदन की स्थिति</h2><p>स्थिति आप दर्ज करते हैं। यहाँ से सरकारी पोर्टल पर आवेदन जमा या ट्रैक नहीं होता।</p>
+<div id="apps"></div>
+<form id="track"><label>योजना<select id="scheme"></select></label><label>स्थिति<select id="stage"></select></label><button class="primary">स्थिति सेव करें</button></form></section>
+<section><h2>दस्तावेज़ रिमाइंडर</h2><p>दस्तावेज़ पर लिखी अंतिम तारीख डालें। सूचना इसी स्क्रीन पर मिलेगी।</p>
+<div id="dates"></div>
+<form id="remind"><label>दस्तावेज़<select id="document"></select></label><label>वैधता की अंतिम तारीख<input id="expiry" required type="date" min="1900-01-01" max="2200-12-31"></label><button class="primary">तारीख सेव करें</button></form></section></div>
+<p>हर योजना और दस्तावेज़ प्रकार की एक एंट्री रख सकते हैं। दोबारा सेव करने पर पिछली एंट्री बदलेगी।</p>
+<section id="admin" hidden><h2>एडमिन • खाते</h2><p>खाता रोकने पर उसके सभी लॉगिन बंद होंगे। उसके रिकॉर्ड बने रहेंगे।</p><div id="users"></div></section>
+</div>
+<footer>आधार, बैंक या आवेदन संख्या न डालें। साझा कंप्यूटर पर काम के बाद लॉग आउट करें।</footer>
+</main><script src="account.js"></script></html>

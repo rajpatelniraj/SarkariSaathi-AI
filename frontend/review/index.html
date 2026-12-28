@@ -1,0 +1,25 @@
+<!doctype html><html lang="hi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'">
+<title>निजी दस्तावेज़ जाँच • सरकारी साथी</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><a href="/">← सरकारी साथी &nbsp; / &nbsp; बिहार</a><span>निजी जाँच &nbsp; • &nbsp; 7.0</span></nav></header>
+<main>
+<h1>क्या आपके कागज़ों में जानकारी एक जैसी है?</h1>
+<p>फोटो और स्कैन इसी ब्राउज़र में पढ़े जाते हैं। कोई फ़ाइल योजना लाइब्रेरी में सेव नहीं होती।</p>
+<section>
+<div class="row"><label>कागज़ों की सूची<select id="scheme"><option value="any">सिर्फ़ आपस में मिलाएँ</option><option value="k">कुशल युवा कार्यक्रम</option><option value="e">ई-श्रम</option><option value="p">वृद्धजन पेंशन</option></select></label>
+<label>स्कैन की भाषा<select id="lang"><option value="eng+hin">हिंदी + English</option><option value="hin">हिंदी</option><option value="eng">English</option></select></label></div>
+<div class="box"><b>एक ही व्यक्ति के कागज़ एक साथ चुनें</b><p>JPG, PNG, WebP या PDF • प्रति फ़ाइल 10 MB तक • कुल 6 पेज तक</p>
+<input type="file" id="files" accept=".jpg,.jpeg,.webp,.png,.pdf" multiple hidden>
+<button class="primary" id="choose">फ़ाइलें चुनकर जाँचें</button> <button id="demo">उदाहरण आज़माएँ</button></div>
+<div role="status" id="status">नई जाँच पिछला परिणाम हटा देगी।</div>
+</section>
+<section id="result" hidden><h2>जाँच का नतीजा</h2><div class="row" id="matches"></div>
+<p id="missing"></p><small id="note"></small><hr>
+<button id="download" class="primary">रिपोर्ट डाउनलोड करें</button>
+<button id="clear">सब मिटाएँ</button><p>रिपोर्ट में केवल स्थिति और दस्तावेज़ के प्रकार हैं।</p></section>
+<div id="cards"></div>
+<p>OCR से अक्षर और अंक गलत पढ़े जा सकते हैं। मूल से मिलाएँ। यह सरकारी सत्यापन या पात्रता का निर्णय नहीं है।</p>
+</main>
+<script src="vendor/tesseract.min.js"></script><script src="rules.js"></script><script src="review.js"></script></html>
